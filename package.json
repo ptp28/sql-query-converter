@@ -1,0 +1,21 @@
+{
+  "name": "window-manager-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @wm/api\" \"npm run dev -w @wm/web\"",
+    "dev:api": "npm run dev -w @wm/api",
+    "dev:web": "npm run dev -w @wm/web",
+    "dev:docker": "docker compose -f docker-compose.dev.yml up --build",
+    "deploy:docker": "docker compose -f docker-compose.prod.yml up --build -d",
+    "build": "npm run build -ws"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.7.3"
+  }
+}
